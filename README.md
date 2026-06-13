@@ -1,6 +1,6 @@
 # SAM2 MOSEv2 Prompt Pipeline
 
-Notebook `fork-of-notebook5186e64b6b.ipynb` runs SAM2 video segmentation on the MOSEv2 validation input and exports a competition-ready submission.
+Notebook `Pipeline.ipynb` runs SAM2 video segmentation on the MOSEv2 validation input and exports a competition-ready submission for Codabench evaluation.
 
 ## Supported Prompts
 
@@ -56,8 +56,37 @@ Each PNG is a single-channel indexed mask: background is `0`, object IDs are `1`
 3. Set `PROMPT_TYPE`.
 4. Run the prompt pipeline cell.
 5. Download the generated ZIP from `/kaggle/working`.
-6. Submit the ZIP to the competition evaluator.
+6. Submit the ZIP to the Codabench competition evaluator: https://www.codabench.org/competitions/10062/#/participate-tab
+
+## Codabench Submission
+
+Submit the generated ZIP file, for example:
+
+```text
+/kaggle/working/submission_box_chunked.zip
+```
+
+The submitted file should contain predicted mask PNG files grouped by video ID:
+
+```text
+submission_box_chunked.zip
+├── <video_id>/00000.png
+├── <video_id>/00001.png
+└── ...
+```
+
+After submission, Codabench reports segmentation metrics such as `J`, `F`, and `J&F`. One recorded result for the current `box` prompt pipeline is:
+
+| Metric | Score |
+|---|---:|
+| `J&F_new` | 42.81 |
+| `J` | 40.95 |
+| `F_new` | 44.67 |
+| `disappear_J&F_new` | 60.93 |
+| `reappear_J&F_new` | 20.55 |
+| `F` | 46.82 |
+| `J&F` | 43.89 |
 
 ## Evaluation Note
 
-Local J&F evaluation is not included because the public MOSEv2 validation input only exposes the prompt mask, not full-frame ground truth masks. The real J&F score must be computed by the competition website/evaluator.
+Local J&F evaluation is not included because the public MOSEv2 validation input only exposes the prompt mask, not full-frame ground truth masks. The official scores must be computed by the Codabench evaluator after submitting the generated ZIP file.
